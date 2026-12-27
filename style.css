@@ -72,12 +72,12 @@ figcaption {
 	top: -24px;
 	left: 80px;
 	width: 300px;
-	height: 185px;
+	height: 225px;
 	padding-top: 30px;
 	transition: transform 0.4s ease;
 }
 #top-drawer:hover {
-	transform: translateY(-135px);
+	transform: translateY(-220px);
 }
 #left-drawer {
 	top: 25px;
@@ -90,8 +90,88 @@ figcaption {
 }
 
 #left-drawer:hover {
-	transform: translateX(-165px);
+	transform: translateX(-245px);
 }
+
+.bottom-drawer {
+	top: 70px;
+	width: 170px;
+	height: 210px;
+	transition: transform 0.4s ease;
+}
+
+#bottom-left-drawer {
+	left: 18px;
+}
+
+#bottom-right-drawer {
+	left: 260px;
+}
+
+/* More room for project descriptions without changing the closed drawer position. */
+.projects-page .bottom-drawer {
+	top: 40px;
+	height: 240px;
+}
+
+.bottom-drawer:hover,
+.bottom-drawer:focus,
+.bottom-drawer:focus-within {
+	transform: translateY(195px);
+}
+
+.projects-page .bottom-drawer:hover,
+.projects-page .bottom-drawer:focus,
+.projects-page .bottom-drawer:focus-within {
+	transform: translateY(260px);
+}
+
+#right-drawer {
+	top: 28px;
+	left: 244px;
+	width: 200px;
+	height: 185px;
+	padding-left: 30px;
+	transition: transform 0.4s ease;
+}
+
+#right-drawer:hover,
+#right-drawer:focus,
+#right-drawer:focus-within {
+	transform: translateX(220px);
+}
+
+.bottom-drawer::after,
+#right-drawer::after {
+	content: "";
+	position: absolute;
+	background: #eedbb8;
+	border-radius: 4px;
+}
+
+.bottom-drawer::after {
+	bottom: 8px;
+	left: 50%;
+	width: 34px;
+	height: 5px;
+	transform: translateX(-50%);
+}
+
+#right-drawer::after {
+	right: 8px;
+	top: 50%;
+	width: 5px;
+	height: 34px;
+	transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bottom-drawer,
+	#right-drawer {
+		transition: none;
+	}
+}
+
 .song {
 	margin: 8px 0 0;
 }
@@ -130,6 +210,11 @@ aside a {
 	color: #eedbb8;
 	font-weight: bold;
 	text-decoration: none;
+}
+aside a[aria-current="page"] {
+	background: #eedbb8;
+	color: #362307;
+	border-left: 4px solid #fff;
 }
 
 aside a:hover {
